@@ -25,7 +25,7 @@ The project combines infrastructure automation, network segmentation, applicatio
 
 ## Architecture
 
-The following conceptual diagram groups the main components of the repository. It illustrates security responsibilities rather than certifying the exclusivity of any network path.
+The following conceptual diagram groups components defined by the current seven Terraform modules. It illustrates security responsibilities rather than certifying the exclusivity of any network path.
 
 ```mermaid
 flowchart TD
@@ -57,6 +57,14 @@ flowchart TD
 
 These controls implement selected Zero Trust principles; they are not a certification of complete Zero Trust compliance.
 
+## Technology stack
+
+**Cloud:** Microsoft Azure, Application Gateway, Azure Firewall, VNet, NSG, VPN Gateway, Key Vault, Cosmos DB, Microsoft Entra ID.
+
+**Automation:** Terraform, HCL, GitHub Actions, Bash, PowerShell.
+
+**Application:** Ubuntu, Docker, Nginx, OWASP Juice Shop.
+
 ## Infrastructure as Code
 
 | Module | Responsibility |
@@ -73,39 +81,39 @@ Root Terraform files coordinate module dependencies, variables and outputs.
 
 ## CI/CD pipeline
 
-The versioned workflow in [deploy.yml](.github/workflows/deploy.yml) uses a self-hosted runner to refresh the application container and check its availability. It supports manual dispatch and is also triggered by pushes to the main branch.
+The versioned workflow in [deploy.yml](.github/workflows/deploy.yml) uses a self-hosted runner to refresh the application container and check its availability. It supports manual dispatch and runs on pushes to `main` when at least one changed path is outside the configured documentation exclusions.
 
 The application workflow is distinct from Terraform infrastructure provisioning. Documentation changes should be reviewed without triggering an unintended deployment.
 
-## Deployment evidence and security evaluation
+## Deployment evidence
 
-The [academic report](docs/main.pdf) documents historical lab experiments, including Terraform validation, application deployment, GitHub Actions execution and HTTPS certificate verification.
+The following cropped screenshots are historical evidence from the French academic report. They document an earlier project iteration and do not establish the current deployment status. User paths, certificate identifiers and browser address information have been removed from the relevant images.
 
-| Evidence | Report figure |
-| --- | --- |
-| Final academic architecture | 2.2 |
-| Terraform configuration validation | 3.2 |
-| GitHub Actions execution | 3.6 |
-| HTTPS verification | 3.9–3.12 |
-| WAF protection evaluation | Chapter 5 |
+![Terraform validation output](docs/images/terraform-validation.png)
 
-The reported controlled experiments showed that standard SQL injection attempts were mostly blocked on the protected instance, while some XSS cases required further WAF tuning. The report also emphasizes centralized logging and iterative validation. No aggregate detection rate is claimed.
+*Figure 3.2 — Terraform configuration validation in the historical lab.*
 
-These are historical observations, not a fresh test of the current repository or a claim about a live service.
+![Successful application delivery workflow](docs/images/github-actions-deployment.png)
 
-## Technology stack
+*Figure 3.6 — Successful historical GitHub Actions application delivery and health-check workflow. Its steps differ from the workflow currently in this repository.*
 
-**Cloud:** Microsoft Azure, Application Gateway, Azure Firewall, VNet, NSG, VPN Gateway, Key Vault, Cosmos DB, Microsoft Entra ID.
+![Certificate provider showing issued and active status](docs/images/tls-certificate-status.png)
 
-**Automation:** Terraform, HCL, GitHub Actions, Bash, PowerShell.
+*Figure 3.9 — Certificate provider reported issuance and active status at the time of the historical experiment. This image alone does not verify browser trust or present-day certificate validity.*
 
-**Application:** Ubuntu, Docker, Nginx, OWASP Juice Shop.
+![OWASP Juice Shop demonstration interface](docs/images/juice-shop-demo.png)
+
+*Figure 3.10 — OWASP Juice Shop interface in the historical lab, with browser details cropped out.*
+
+## Security evaluation
+
+The academic report describes controlled experiments in which standard SQL injection attempts were mostly blocked on the protected instance, while some XSS cases required further WAF tuning. It discusses centralized logging and iterative validation; those historical observations do not establish the effectiveness of the current configuration. No aggregate detection rate is claimed.
 
 ## Getting started
 
 Prerequisites: Terraform, Azure CLI, an authorized Azure subscription and appropriate permissions.
 
-For a local configuration review, inspect the root variables and module definitions, then initialize and validate Terraform in an isolated working copy. Review the provider requirements and configuration before any deployment.
+For a local configuration review, inspect the root variables and module definitions, then run `terraform init -backend=false` and `terraform validate` in an isolated working copy. Initialization downloads the providers specified by the lock file and does not provision Azure resources. Review the provider requirements and configuration before any deployment.
 
 Do not commit credentials, Terraform state, saved plans, private keys or certificate passwords. Azure services may incur significant costs; review estimated costs and cleanup requirements before provisioning. Use an isolated, explicitly authorized lab environment, not a production network.
 
@@ -116,6 +124,7 @@ Do not commit credentials, Terraform state, saved plans, private keys or certifi
 ├── .github/workflows/deploy.yml
 ├── docs/
 │   ├── assets/
+│   ├── images/
 │   └── main.pdf
 ├── modules/
 │   ├── appgateway/
@@ -141,7 +150,7 @@ Do not commit credentials, Terraform state, saved plans, private keys or certifi
 
 ## Academic report
 
-[Read the original French project report (PDF)](docs/main.pdf). It documents theoretical foundations, architecture evolution, deployment, operational security and experimental evaluation.
+The original French academic report documents theoretical foundations, architecture evolution, deployment and experimental evaluation. The repository already contains a historical copy; its publication rights and the sensitive information in its screenshots require review by the authors.
 
 ## Authors
 
