@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-RUNNER_URL="${RUNNER_URL:-https://github.com/Aym3nGharbi/pfa-infrastructure}"
+RUNNER_URL="${RUNNER_URL:-https://github.com/Aym3nGharbi/Azure-ZeroTrust-Infrastructure}"
 RUNNER_TOKEN="${RUNNER_TOKEN:-}"
 RUNNER_NAME="${RUNNER_NAME:-pfa-vm-runner}"
 RUNNER_LABELS="${RUNNER_LABELS:-self-hosted,linux,x64,pfa}"

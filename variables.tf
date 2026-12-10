@@ -75,7 +75,7 @@ variable "appgateway_pfx_password" {
 variable "runner_url" {
   description = "GitHub repository URL for GitHub Actions self-hosted runner"
   type        = string
-  default     = "https://github.com/Aym3nGharbi/pfa-infrastructure"
+  default     = "https://github.com/Aym3nGharbi/Azure-ZeroTrust-Infrastructure"
 }
 
 variable "runner_token" {
