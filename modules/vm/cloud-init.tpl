@@ -59,7 +59,7 @@ runcmd:
     if [ -n "${runner_token}" ]; then
       export RUNNER_URL='${runner_url}'
       export RUNNER_TOKEN='${runner_token}'
-      curl -fsSL -O https://raw.githubusercontent.com/Aym3nGharbi/pfa-infrastructure/main/scripts/install_github_runner.sh
+      curl -fsSL -O https://raw.githubusercontent.com/Aym3nGharbi/Azure-ZeroTrust-Infrastructure/main/scripts/install_github_runner.sh
       chmod +x install_github_runner.sh
       ./install_github_runner.sh
     else
