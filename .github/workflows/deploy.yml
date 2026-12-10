@@ -9,10 +9,6 @@ on:
       - 'README.md'
       - 'docs/**'
       - '.github/workflows/deploy.yml'
-      - 'variables.tf'
-      - 'modules/vm/variables.tf'
-      - 'modules/vm/cloud-init.tpl'
-      - 'scripts/install_github_runner.sh'
 
 jobs:
   deploy-juiceshop:
