@@ -150,7 +150,7 @@ Do not commit credentials, Terraform state, saved plans, private keys or certifi
 
 ## Academic report
 
-The original French academic report documents theoretical foundations, architecture evolution, deployment and experimental evaluation. The repository already contains a historical copy; its publication rights and the sensitive information in its screenshots require review by the authors.
+The French academic report describes the theoretical foundations, architecture evolution, deployment and experimental evaluation of an earlier project iteration.
 
 ## Authors
 
